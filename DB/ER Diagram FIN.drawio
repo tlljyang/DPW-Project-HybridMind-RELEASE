@@ -1,0 +1,214 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="Movie Database ER" id="movie_er_1">
+    <mxGraphModel dx="2194" dy="1228" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="r_credits" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;has_credits&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="160" x="420" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="r_keywords" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;has_keywords&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="1180" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="r_links" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;has_links&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="150" x="430" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="r_ratings" parent="1" style="rhombus;whiteSpace=wrap;html=1;strokeWidth=2;" value="&lt;b&gt;&lt;font style=&quot;font-size: 16px;&quot;&gt;rated_by&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="140" x="1190" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="g_movies" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="520" width="560" x="630" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_movies" parent="g_movies" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;movies&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_id" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;u&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;id&lt;/font&gt;&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="160" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_id" edge="1" parent="g_movies" source="a_m_id" style="endArrow=none;html=1;rounded=0;" target="e_movies" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_title" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;title&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_title" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_title" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_genres" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;genres&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="80" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_genres" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_genres" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_budget" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;budget&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="325" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_budget" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_budget" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_vote_avg" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;vote_average&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="65" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_vote_avg" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_vote_avg" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_vote_cnt" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;vote_count&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="110" x="65" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_vote_cnt" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_vote_cnt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_overview" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;overview&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="315" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_overview" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_overview" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_revenue" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;revenue&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="320" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_revenue" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_revenue" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_runtime" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;runtime&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="140" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_runtime" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_runtime" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_m_release" parent="g_movies" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;release_date&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="270" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="l_m_release" edge="1" parent="g_movies" source="e_movies" style="endArrow=none;html=1;rounded=0;" target="a_m_release" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_credits" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="240" width="330" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_credits" parent="g_credits" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;credits&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c_id" parent="g_credits" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;u&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;id&lt;/font&gt;&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_c_id" edge="1" parent="g_credits" source="a_c_id" style="endArrow=none;html=1;rounded=0;" target="e_credits" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c_cast" parent="g_credits" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;cast_data&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="110" x="190" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_c_cast" edge="1" parent="g_credits" source="e_credits" style="endArrow=none;html=1;rounded=0;" target="a_c_cast" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_c_crew" parent="g_credits" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;crew_data&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="110" x="30" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="l_c_crew" edge="1" parent="g_credits" source="a_c_crew" style="endArrow=none;html=1;rounded=0;" target="e_credits" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_keywords" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="210" width="330" x="1500" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_keywords" parent="g_keywords" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;keywords&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="100" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_k_id" parent="g_keywords" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;u&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;id&lt;/font&gt;&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_k_id" edge="1" parent="g_keywords" source="a_k_id" style="endArrow=none;html=1;rounded=0;" target="e_keywords" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_k_kw" parent="g_keywords" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;keywords&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="190" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="l_k_kw" edge="1" parent="g_keywords" source="e_keywords" style="endArrow=none;html=1;rounded=0;" target="a_k_kw" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_links" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="270" width="350" x="30" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e_links" parent="g_links" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;links/links_small&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="200" x="20" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l_mid" parent="g_links" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;u&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;movie_id&lt;/font&gt;&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_l_mid" edge="1" parent="g_links" source="a_l_mid" style="endArrow=none;html=1;rounded=0;" target="e_links" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l_imdb" parent="g_links" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;imdb_id&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_l_imdb" edge="1" parent="g_links" source="e_links" style="endArrow=none;html=1;rounded=0;" target="a_l_imdb" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_l_tmdb" parent="g_links" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;tmdb_id&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="30" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="l_l_tmdb" edge="1" parent="g_links" source="a_l_tmdb" style="endArrow=none;html=1;rounded=0;" target="e_links" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="g_ratings" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="320" width="380" x="1500" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ratings" parent="g_ratings" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;ratings/ratings_small&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="240" x="110" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_id" parent="g_ratings" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;u&gt;&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;id&lt;/font&gt;&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="30" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_r_id" edge="1" parent="g_ratings" source="a_r_id" style="endArrow=none;html=1;rounded=0;" target="e_ratings" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_uid" parent="g_ratings" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;user_id&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="90" x="190" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="l_r_uid" edge="1" parent="g_ratings" source="e_ratings" style="endArrow=none;html=1;rounded=0;" target="a_r_uid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_mid" parent="g_ratings" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;b&gt;&lt;font style=&quot;font-size: 14px;&quot;&gt;movie_id&lt;/font&gt;&lt;/b&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="30" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="l_r_mid" edge="1" parent="g_ratings" source="a_r_mid" style="endArrow=none;html=1;rounded=0;" target="e_ratings" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_rating" parent="g_ratings" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;rating&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="80" x="190" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="l_r_rating" edge="1" parent="g_ratings" source="e_ratings" style="endArrow=none;html=1;rounded=0;" target="a_r_rating" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a_r_ts" parent="g_ratings" style="ellipse;whiteSpace=wrap;html=1;align=center;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;timestamp&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="100" x="90" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="l_r_ts" edge="1" parent="g_ratings" source="a_r_ts" style="endArrow=none;html=1;rounded=0;" target="e_ratings" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_cr_1" edge="1" parent="1" source="e_credits" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;shape=link;" target="r_credits" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_cr_2" edge="1" parent="1" source="r_credits" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="e_movies" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_kw_1" edge="1" parent="1" source="e_keywords" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;shape=link;" target="r_keywords" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_kw_2" edge="1" parent="1" source="r_keywords" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;" target="e_movies" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_lk_1" edge="1" parent="1" source="e_links" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;shape=link;" target="r_links" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_lk_2" edge="1" parent="1" source="r_links" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="e_movies" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rt_1" edge="1" parent="1" source="e_ratings" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;shape=link;" target="r_ratings" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er_rt_2" edge="1" parent="1" source="r_ratings" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="e_movies" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

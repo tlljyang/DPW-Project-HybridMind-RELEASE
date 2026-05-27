@@ -1,0 +1,11 @@
+aigc:
+  api_url: "https://ark.cn-beijing.volces.com/api/v3/responses"
+  api_key: "ark-"
+  model_endpoint: "ep-"
+  model_display_name: "Doubao-Seed-2.0" # 默认。你模型至少要接受图像这一模态。推荐豆包或GLM-V
+  prompt: |
+    Analyze this movie dataset chart and provide:
+    1. What data/metric does this chart show
+    2. Key findings and trends visible in the chart
+    3. Business insights behind the data
+    Write 150-300 words in plain English. Do NOT use markdown syntax (no #, ##, ###, **, *, etc.). Use plain text only with regular punctuation and numbered lists like "1.", "2.", "3.".
