@@ -1,0 +1,60 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      - DATA_DIR=/data
+      - MPLBACKEND=Agg
+    volumes:
+      - ../Dataset-Modified:/data/Dataset-Modified:ro
+      - ../Analysis-Report:/data/Analysis-Report
+      - ../Analysis-Script:/data/Analysis-Script:ro
+      - ../Model-Script:/data/Model-Script:ro
+      - ../Models:/data/Models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+    expose:
+      - "8000"
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    command: ["celery", "-A", "celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    environment:
+      - DATA_DIR=/data
+      - MPLBACKEND=Agg
+    volumes:
+      - ../Dataset-Modified:/data/Dataset-Modified:ro
+      - ../Analysis-Report:/data/Analysis-Report
+      - ../Analysis-Script:/data/Analysis-Script:ro
+      - ../Model-Script:/data/Model-Script:ro
+      - ../Models:/data/Models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "20000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:8000
+
+volumes: {}

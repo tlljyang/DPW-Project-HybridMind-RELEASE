@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+
+# Compiled Electron output
+Program/dist/
+
+# Electron build output
+Apps/
+Apps-Neo/
+Program/release/
+
+# Next.js build output
+.next/
+
+*.joblib
+
+# Python
+__pycache__/
+*.pyc
+
+# Models
+Models/
+
+# Analysis cache
+Analysis-Report/pdf/cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.trae/
+.vscode/
+.claude/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment / secrets
+.env
+
+# Dataset
+Dataset/
+Dataset-Modified/
+Dataset-Origin/
+
+# Archives
+*.7z

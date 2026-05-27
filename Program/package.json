@@ -1,0 +1,78 @@
+{
+  "name": "dpw-movie-analyzer",
+  "version": "1.0.0",
+  "description": "HybridMind - DPW Project",
+  "author": {
+    "name": "SodaCandy's Team",
+    "email": "tlljyang@tlljyang.pp.ua"
+  },
+  "homepage": "https://tlljyang.pp.ua",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "start:dev": "tsc && electron .",
+    "pack": "npm run build && electron-builder",
+    "build:linux": "npm run build && electron-builder --linux",
+    "build:win": "npm run build && electron-builder --win",
+    "build:mac": "npm run build && electron-builder --mac",
+    "build:all": "npm run build && electron-builder --linux --win --mac"
+  },
+  "build": {
+    "appId": "com.dpw.movie-analyzer",
+    "productName": "HybridMind",
+    "directories": {
+      "output": "../Apps"
+    },
+    "files": [
+      "dist/**",
+      "renderer/**"
+    ],
+    "extraResources": [
+      {
+        "from": "src/AIGC.yaml",
+        "to": "AIGC.yaml"
+      },
+      {
+        "from": "../Analysis-Script/analyze.py",
+        "to": "analyze.py"
+      },
+      {
+        "from": "../Analysis-Script/charts",
+        "to": "charts"
+      },
+      {
+        "from": "../Model-Script/predict.py",
+        "to": "predict.py"
+      },
+      {
+        "from": "../Model-Script/ai_summary.py",
+        "to": "ai_summary.py"
+      },
+      {
+        "from": "../Model-Script/deep_learning.py",
+        "to": "deep_learning.py"
+      }
+    ],
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Education",
+      "icon": "renderer/icon.png"
+    },
+    "win": {
+      "target": ["portable"],
+      "icon": "renderer/icon.png"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.education",
+      "icon": "renderer/icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.8.0",
+    "@types/node": "^22.0.0"
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HybridMind</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>HybridMind</h1>
+                <p class="subtitle">DPW Project - IMDB Movie Data Analysis Tool</p>
+            </div>
+        </header>
+
+        <!-- Step 1: Select Dataset -->
+        <div id="step-select" class="step active">
+            <!-- Previous Report Card -->
+            <div id="previous-report-card" class="card hidden" style="margin-bottom:20px;">
+                <div class="card-header" style="background:#000;color:#fff;">
+                    <span class="step-number" style="background:var(--primary);">&#9733;</span>
+                    <h2 style="color:#fff;">Previous Analysis Found</h2>
+                </div>
+                <div class="card-body">
+                    <div class="prev-report-info">
+                        <div class="prev-report-stats">
+                            <div class="prev-report-stat">
+                                <span class="prev-stat-val" id="prev-movie-count">-</span>
+                                <span class="prev-stat-lbl">Movies</span>
+                            </div>
+                            <div class="prev-report-stat">
+                                <span class="prev-stat-val" id="prev-avg-rating">-</span>
+                                <span class="prev-stat-lbl">Avg Rating</span>
+                            </div>
+                            <div class="prev-report-stat">
+                                <span class="prev-stat-val" id="prev-figure-count">-</span>
+                                <span class="prev-stat-lbl">Charts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group" style="margin-top:16px;">
+                        <button class="btn btn-primary" id="btn-view-previous">View Previous Analysis</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-number">1</span>
+                    <h2>Select Dataset Directory</h2>
+                </div>
+                <div class="card-body">
+                    <p>Select the folder containing your IMDB movie dataset CSV files (movies_metadata.csv, credits.csv, etc.)</p>
+                    <div class="path-display" id="selected-path">No directory selected</div>
+                    <div class="button-group">
+                        <button class="btn btn-primary" id="btn-browse">Browse Directory</button>
+                        <button class="btn btn-success" id="btn-analyze" disabled>Analyze Dataset</button>
+                    </div>
+                    <div id="dataset-info" class="dataset-info hidden">
+                        <h3>Valid Dataset Found</h3>
+                        <p>Files detected:</p>
+                        <ul id="file-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 2: Analysis Progress -->
+        <div id="step-progress" class="step">
+            <div class="card">
+                <div class="card-header">
+                    <span class="step-number">2</span>
+                    <h2>Analysis in Progress</h2>
+                </div>
+                <div class="card-body">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">Analyzing...</div>
+                    </div>
+                    <div class="progress-log" id="progress-log"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Results -->
+        <div id="step-results" class="step">
+            <div class="results-toolbar">
+                <div class="toolbar-left">
+                    <h2>Analysis Results</h2>
+                </div>
+                <div class="toolbar-center">
+                    <div class="search-container" id="search-container">
+                        <input type="text" id="search-input" class="search-input" placeholder="Search movie title or keyword..." autocomplete="off" />
+                        <div class="search-dropdown hidden" id="search-dropdown">
+                            <div class="search-section-label" id="search-movies-label">Movies</div>
+                            <div id="search-movies-list"></div>
+                            <div class="search-section-label" id="search-keywords-label">Keywords</div>
+                            <div id="search-keywords-list"></div>
+                            <div class="search-no-results hidden" id="search-no-results">No results found</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-outline" id="btn-open-folder">Open Report Folder</button>
+                    <button class="btn btn-primary" id="btn-ai-summary">AI Summary</button>
+                    <button class="btn btn-outline" id="btn-new-analysis">New Analysis</button>
+                </div>
+            </div>
+
+            <div class="results-container">
+                <nav class="sidebar" id="sidebar">
+                    <h3>Analysis</h3>
+                    <ul id="nav-list">
+                        <li><a href="#" data-section="genre" class="nav-link active">Genre Analysis</a></li>
+                        <li><a href="#" data-section="rating" class="nav-link">Rating Analysis</a></li>
+                        <li><a href="#" data-section="time" class="nav-link">Time Trends</a></li>
+                        <li><a href="#" data-section="revenue" class="nav-link">Revenue & ROI</a></li>
+                        <li><a href="#" data-section="credits" class="nav-link">Cast & Crew</a></li>
+                        <li><a href="#" data-section="language" class="nav-link">Language & Country</a></li>
+                        <li><a href="#" data-section="keywords" class="nav-link">Keywords</a></li>
+                        <li><a href="#" data-section="correlation" class="nav-link">Correlation</a></li>
+                        <li><a href="#" data-section="collection" class="nav-link">Collections</a></li>
+                    </ul>
+                    <h3 style="margin-top:16px;">Machine Learning</h3>
+                    <div class="ml-nav-wrapper">
+                        <ul>
+                            <li><a href="#" data-section="ml-regression" class="nav-link">Revenue Prediction</a></li>
+                            <li><a href="#" data-section="ml-classify" class="nav-link">Success Prediction</a></li>
+                            <li><a href="#" data-section="ml-clustering" class="nav-link">Movie Clustering</a></li>
+                            <li><a href="#" data-section="ml-recommend" class="nav-link">Recommendations</a></li>
+                        </ul>
+                        <h3 style="margin-top:12px;">Fusion Models</h3>
+                        <ul>
+                            <li><a href="#" data-section="ml-fusion-xgb" class="nav-link">Fusion XGB Rolling15</a></li>
+                            <li><a href="#" data-section="ml-stacking" class="nav-link">Stacking Ensemble</a></li>
+                        </ul>
+                        <h3 style="margin-top:12px;">Deep Learning</h3>
+                        <ul>
+                            <li><a href="#" data-section="dl-nlp" class="nav-link">NLP Text Analysis</a></li>
+                            <li><a href="#" data-section="dl-anomaly" class="nav-link">Anomaly Detection</a></li>
+                            <li><a href="#" data-section="dl-content-rec" class="nav-link">Content-Based Rec</a></li>
+                            <li><a href="#" data-section="dl-timeseries" class="nav-link">Time Series</a></li>
+                        </ul>
+                        <div class="ml-nav-overlay" id="ml-nav-overlay">
+                            <button class="btn btn-primary btn-sm" id="btn-import-models-sidebar">Import ML Models</button>
+                        </div>
+                    </div>
+                </nav>
+                <main class="content" id="report-content">
+                    <div class="loading">Loading report...</div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Error State -->
+        <div id="step-error" class="step">
+            <div class="card card-error">
+                <div class="card-header">
+                    <span class="step-number">!</span>
+                    <h2>Analysis Failed</h2>
+                </div>
+                <div class="card-body">
+                    <pre id="error-message"></pre>
+                    <button class="btn btn-primary" id="btn-retry">Try Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../dist/renderer/renderer.js"></script>
+</body>
+</html>

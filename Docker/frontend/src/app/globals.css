@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 168 74% 32%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 25%;
+    --accent: 168 74% 32%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 0%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 168 74% 32%;
+    --radius: 0px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    font-family: 'Courier New', Courier, monospace;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Brutalist shadcn component overrides */
+@layer components {
+  .brutal-card {
+    @apply bg-card border-[3px] border-black rounded-none shadow-[4px_4px_0_#000];
+  }
+
+  .brutal-btn {
+    @apply border-[3px] border-black rounded-none font-black uppercase tracking-wider
+           shadow-[4px_4px_0_#000] active:translate-x-[2px] active:translate-y-[2px]
+           active:shadow-[2px_2px_0_#000] hover:translate-x-[-2px] hover:translate-y-[-2px]
+           hover:shadow-[6px_6px_0_#000] transition-all duration-100;
+  }
+
+  .brutal-stat {
+    @apply bg-teal-700 text-white border-[3px] border-black rounded-none
+           shadow-[4px_4px_0_#000] p-4 text-center;
+  }
+
+  .brutal-input {
+    @apply border-[3px] border-black rounded-none shadow-[4px_4px_0_#000]
+           focus:shadow-[2px_2px_0_#000] focus:bg-teal-50 outline-none;
+  }
+}
+
+@layer utilities {
+  .gradient-header {
+    background: #000;
+  }
+
+  .brutal-shadow {
+    box-shadow: 4px 4px 0 #000;
+  }
+
+  .brutal-shadow-lg {
+    box-shadow: 6px 6px 0 #000;
+  }
+}
